@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Dealership HomePage</title>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(251, 251, 251);
+        }
+
+        header {
+            width: 100%;
+            height: 50px;
+            background-color: rgb(3, 0, 185);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header #logo {
+            width: 120px;
+            height: 50px;
+            margin-left: 20px;
+        }
+
+        header #logo img {
+            width: 100%;
+            height: 100%;
+        }
+
+        header form {
+            width: 60%;
+        }
+
+        header input[type="search"] {
+            width: 70%;
+            height: 40px;
+            border: 0px;
+            border-radius: 20px 0px 0px 20px;
+            background-color: rgb(0, 244, 253, 0.7);
+            color: yellow;
+        }
+
+        header button {
+            background-color: rgb(255, 255, 9);
+            color: blue;
+            font-size: 1.2em;
+            width: 60px;
+            border: 0px;
+            position: relative;
+            top: 2px;
+            height: 40px;
+            border-radius: 0px 20px 20px 0px;
+            font-weight: bold;
+        }
+
+        header ul {
+            list-style-type: none;
+            display: flex;
+            flex-direction: row;
+            width: 50%;
+        }
+
+        header li {
+            margin-right: 20px;
+            width: 120px;
+        }
+
+        header li>a {
+            text-decoration: none;
+            color: white;
+            margin-right: 20px;
+            width: 120px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        header li>a.active {
+            background-color: rgb(35, 112, 255);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 36px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        section.herobox {
+            width: 100%;
+            height: 400px;
+            position: relative;
+        }
+
+        section.herobox img {
+            width: 100%;
+            height: 100%;
+        }
+
+        section.herobox #foreground {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            background: linear-gradient(rgba(6, 0, 255, 0.7), rgb(0, 244, 253, 0.7));
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        section.herobox #foreground img {
+            width: 500px;
+            height: 350px;
+        }
+
+        section.herobox #foreground .hero-txts {
+            width: 50%;
+            height: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        section.herobox #foreground .hero-txts h2 {
+            color: white;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-weight: lighter;
+        }
+
+        section.herobox #foreground .hero-txts p {
+            color: rgb(249, 249, 116);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        section.herobox #foreground .hero-txts button {
+            position: relative;
+            top: -46px;
+            left: 30%;
+            background-color: yellow;
+            color: blue;
+            width: 120px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        section.herobox #foreground .hero-txts button:hover {
+            background-color: blue;
+            color: yellow;
+        }
+
+        .car_cat {
+            margin-top: 20px;
+            margin-bottom: 40px;
+            width: 100%;
+            height: 350px;
+            /* overflow-x:hidden; */
+        }
+
+        .cat-box {
+            width: 100%;
+            height: 300px;
+            margin-left: 3%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin-bottom: 30px;
+        }
+
+        /*background-repeat: repeat | no-repeat*/
+        .cat-box h2 {
+            background-color: white;
+            color: rgb(35, 112, 255);
+            width: 250px;
+            height: 38px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.0em;
+            border-radius: 15px 15px 0px 0px;
+        }
+
+        .cat-box:nth-child(1) {
+            background-image: url("sedan/benz.jpeg");
+        }
+
+        .cat-box:nth-child(2) {
+            background-image: url("jeep_car/jeep_wrangler_50m.jpeg");
+        }
+
+        .cat-box:nth-child(3) {
+            background-image: url("Pickups/ram_120m.jpeg");
+        }
+
+        /* .cat-box:nth-child(4){
+            /* background-image: url("suv/honda_suv_2026.jpeg");    
+        } */
+        */ .cards-box {
+            width: 100%;
+            height: 220px;
+            background-color: white;
+            border-radius: 10px;
+
+        }
+
+        .cards-move {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            animation: moveleft 10s linear infinite alternate;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .cards-move:hover {
+            animation-play-state: paused;
+        }
+
+        .cards-box img {
+            width: 190px;
+            height: 150px;
+        }
+
+        .cards-box p {
+            font-size: 1.1em;
+            text-align: center;
+            border: 1px solid rgb(35, 112, 255);
+            color: rgb(35, 112, 255);
+            font-weight: bold;
+        }
+
+        .cards-box button {
+            background-color: rgb(35, 112, 255);
+            color: white;
+            text-align: center;
+            font-weight: normal;
+            font-size: 1.1em;
+            width: 100%;
+            border: 0px;
+        }
+
+        @keyframes moveleft {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+
+        swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: rgb(35, 112, 255);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        swiper-button-next,
+        swiper-button-prev {
+            color: red;
+        }
+
+        swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cars-display .cards-box {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cars-display h2 {
+            width: 60%;
+            margin-top: 20px;
+            margin: auto;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 10px 10px 0px 0px;
+            background-color: white;
+            box-shadow: 2px 3px 5px rgb(182, 182, 182);
+            color: rgb(35, 35, 35);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .cars-display .cards-box .card {
+            width: 280px;
+            height: 260px;
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 2px 4px 5px grey;
+        }
+
+        .cars-display .cards-box .card img {
+            width: 270px;
+            margin-left: 5px;
+            height: 220px
+        }
+
+        .cars-display .cards-box .butts {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .cars-display .cards-box h3 {
+            color: rgb(22, 22, 22);
+            font-weight: normal;
+            margin-bottom: 5px;
+            text-align: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: white;
+        }
+
+        .cars-display .cards-box .butts p {
+            color: rgb(3, 0, 185);
+            font-weight: bold;
+            text-align: center;
+            width: 50%;
+            background-color: white;
+            border-radius: 0px 0px 0px 10px;
+        }
+
+        .cars-display .cards-box .butts button {
+            color: white;
+            background-color: rgba(6, 0, 255);
+            width: 50%;
+            border-radius: 0px 0px 10px 0px;
+            text-align: center;
+        }
+
+        section.newsletter {
+            width: 100%;
+            height: 120px;
+            margin-top: 60px;
+        }
+
+        .newsletter h2 {
+            text-align: center;
+            color: rgba(0, 0, 0, 0.864);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .newsletter input[type="text"],
+        .newsletter input[type="email"] {
+            width: 40%;
+            height: 38px;
+            padding: 8px 12px;
+            border: 1px solid black;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .newsletter input[type="submit"] {
+            width: 150px;
+            height: 38px;
+            border: 1px solid white;
+            background-color: rgb(3, 0, 185);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        section.FAQ {
+            width: 100%;
+            margin: 30px 5% 30px 5%;
+        }
+
+        section.FAQ .card-box {
+            display: flex;
+            width: 90%;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        section.FAQ h2 {
+            text-align: center;
+            color: rgba(0, 0, 0, 0.864);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        section.FAQ .card-box .cards {
+            width: 40%;
+            height: 200px;
+            border-radius: 15px;
+            background: linear-gradient(to left, rgb(0, 0, 123), rgb(255, 217, 0));
+        }
+
+        .FAQ .card-box .cards h3 {
+            text-align: center;
+            color: white;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin-bottom: 15px;
+            margin-top: 8px;
+        }
+
+        .FAQ .card-box .cards p {
+            color: white;
+            text-align: justify;
+            font-size: 1.0em;
+            line-height: 1.8em;
+            padding-left: 3%;
+            width: 95%;
+
+        }
+
+        .testimonials {
+            background-color: blue;
+            padding-left: 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .testimonials h2 {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: white;
+            margin: 10px 0px 20px 0px;
+        }
+
+        .testimonials form {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .testimonials form input {
+            width: 60%;
+            height: 40px;
+            border: 0px;
+            border-radius: 5px;
+            background-color: white;
+            padding: 8px;
+        }
+
+        .testimonials textarea {
+            width: 60%;
+            height: 220px;
+            border-radius: 5px;
+            background-color: white;
+            padding: 8px;
+        }
+
+        .testimonials input[type="submit"] {
+            width: 60%;
+            height: 40px;
+            background: linear-gradient(to left, rgb(255, 217, 0), rgb(0, 0, 123));
+            color: white;
+            border: 0px;
+            font-weight: bolder;
+            font-size: 1.2em;
+            border-radius: 5px;
+            padding: 8px 12px;
+        }
+
+        .testimonials .review-box {
+            width: 55%;
+            padding-top: 50px;
+            height: 380px;
+            border-radius: 5px;
+            background-color: white;
+            margin: 50px 0px 30px 0px;
+        }
+
+        .testimonials .review-box .cards {
+            width: 90%;
+            height: 70%;
+            margin-left: 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .testimonials .review-box .cards .user-image {
+            background-color: rgba(13, 49, 249, 0.5);
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .testimonials .review-box .cards .user-image img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        .testimonials .review-box .cards h4 {
+            color: rgba(0, 0, 0, 0.818);
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .testimonials .review-box .cards h4::before {
+            content: "";
+            position: absolute;
+            left: 30px;
+            top: -90%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 15px solid rgba(17, 0, 255, 0.5);
+        }
+
+
+        .testimonials .review-box .cards .text {
+            width: 100%;
+            text-align: justify;
+            font-size: 0.9em;
+            line-height: 1.7em;
+            margin-top: 35px;
+        }
+
+        swiper-container:nth-child(2) {
+            width: 53%;
+            border-radius: 5px;
+            margin-top: 10px 0px 30px 0px;
+            padding-top: 30px;
+            background: white;
+        }
+
+        swiper-container:nth-child(2) swiper-slide:nth-child(2) {
+            text-align: center;
+            font-size: 18px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 35px;
+        }
+
+        swiper-container:nth-child(2) swiper-slide img {
+            display: block;
+            width: 53%;
+            height: 53%;
+            object-fit: cover;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .main-footer {
+            background: linear-gradient(to right, rgb(3, 0, 185), rgb(0, 244, 253));
+            color: white;
+            padding-top: 40px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .footer-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+        }
+
+        .footer-box {
+            width: 22%;
+            min-width: 220px;
+            margin-bottom: 20px;
+        }
+
+        .footer-box h3 {
+            color: yellow;
+            margin-bottom: 15px;
+        }
+
+        .footer-box h4 {
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-box p {
+            font-size: 0.9em;
+            line-height: 1.6em;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-box ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .footer-box ul li a:hover {
+            color: yellow;
+            padding-left: 5px;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: yellow;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            background-color: rgb(0, 0, 123);
+            padding: 15px 0;
+            font-size: 0.9em;
+        }
+
+        /* ================= PREMIUM POLISH ADD-ON ================= */
+
+        /* Smooth global feel */
+        body {
+            letter-spacing: 0.3px;
+        }
+
+        /* Header elevation */
+        header {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.3s ease;
+        }
+
+        /* Nav link animation */
+        header li>a {
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        header li>a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: yellow;
+            transition: 0.3s;
+        }
+
+        header li>a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero smoother look */
+        section.herobox img {
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Buttons premium hover */
+        button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Card elevation */
+        .card,
+        .cards,
+        .review-box {
+            transition: 0.4s ease;
+        }
+
+        .card:hover,
+        .cards:hover,
+        .review-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Input glow */
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border: 1px solid rgb(0, 244, 253);
+            box-shadow: 0 0 10px rgba(0, 244, 253, 0.6);
+        }
+
+        /* Smooth fade-in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <header>
+        <div id="logo">
+            <img src="images/logo.png">
+        </div>
+        <form>
+            <input type="search" name="search" placeholder="Enter Car Name...">
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="all_cars.html">All Cars</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Signup</a></li>
+            <li>User</li>
+        </ul>
+    </header>
+    <section class="herobox">
+        <img src="Images/lexus-ct200h_120m.jpg">
+        <div id="foreground">
+            <div class="hero-imgs">
+                <img src="images/bannerImage1.png">
+            </div>
+            <div class="hero-txts">
+                <h2>Get Your Dream CAR ON OUR WEBSITE!!</h2>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi aspernatur illum atque vitae
+                    consequuntur libero dicta. Alias necessitatibus explicabo porro, similique facere iusto aliquam
+                    dolores! Eveniet beatae provident distinctio unde?</p>
+                <button>Check Cars &rightarrow;</button>
+            </div>
+        </div>
+    </section>
+    <section class="car_cat">
+        <swiper-container class="mySwiper" navigation="true">
+            <swiper-slide>
+                <div class="cat-box">
+                    <h2>Sedan Cars</h2>
+                    <div class="cards-box">
+                        <div class="cards-move">
+                            <div class="card">
+                                <img src="sedan/images (36).jpeg" class="car-img">
+                                <p class="price">&#8358;7,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/sedan_12m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/mercedes_12m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/mercedes_2025.jpeg" class="car-img">
+                                <p class="price">&#8358;20,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Images/banner_img5.png" class="car-img">
+                                <p class="price">&#8358;8,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/mercedes_12m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+
+                            <div class="card">
+                                <img src="sedan/mercedes_12m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/mercedes_2025.jpeg" class="car-img">
+                                <p class="price">&#8358;20,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Images/banner_img5.png" class="car-img">
+                                <p class="price">&#8358;8,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="sedan/mercedes_12m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+
+            <swiper-slide>
+                <div class="cat-box">
+                    <h2>Jeep Cars</h2>
+                    <div class="cards-box">
+                        <div class="cards-move">
+                            <div class="card">
+                                <img src="Jeep_car/jeep_wrangler_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;70,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/jeep_car_2020_30m.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="jeep_car/mahindra_thar_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/mahindra_thar_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;20,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/jeep_car.jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Images/banner_img18.png" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+
+                            <div class="card">
+                                <img src="Jeep_car/jeep_wrangler_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;70,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/jeep_car_2020_30m.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="jeep_car/mahindra_thar_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/mahindra_thar_70m.jpeg" class="car-img">
+                                <p class="price">&#8358;20,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Jeep_car/jeep_car.jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Images/banner_img18.png" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="cat-box">
+                    <h2>Pickup Cars</h2>
+                    <div class="cards-box">
+                        <div class="cards-move">
+                            <div class="card">
+                                <img src="Pickups/toyota_pickup_80m.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/ram_100m.jpeg" class="car-img">
+                                <p class="price">&#8358;100,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/ram_150_120m.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/toyota_hilux_120m" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/hilux_100m.jpeg" class="car-img">
+                                <p class="price">&#8358;100,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/ram_150_120m.jpeg" class="car-img">
+                                <p class="price">&#8358;120,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+
+                            <div class="card">
+                                <img src="Pickups/pickup_80m.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/ram_120m.jpeg" class="car-img">
+                                <p class="price">&#8358;20,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/ram_120m.jpeg" class="car-img">
+                                <p class="price">&#8358;100,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Pickups/toyota_pickup_80m.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+
+                <div class="cat-box">
+                    <h2>SUV Cars</h2>
+                    <div class="cards-box">
+                        <div class="cards-move">
+                            <div class="card">
+                                <img src="Suv/honda_suv.jpeg" class="car-img">
+                                <p class="price">&#8358;80,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="Suv/suv_5m.jpeg" class="car-img">
+                                <p class="price">&#8358;120,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/images (35).jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/toyota_suv_70000000.jpeg" class="car-img">
+                                <p class="price">&#8358;8,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/honda_suv_cr_v.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+                            <div class="card">
+                                <img src="Suv/suv_5m.jpeg" class="car-img">
+                                <p class="price">&#8358;120,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/images (35).jpeg" class="car-img">
+                                <p class="price">&#8358;60,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/toyota_suv_70000000.jpeg" class="car-img">
+                                <p class="price">&#8358;8,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+                            <div class="card">
+                                <img src="suv/honda_suv_cr_v.jpeg" class="car-img">
+                                <p class="price">&#8358;12,000,000</p>
+                                <button>Add To Cart</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+        </swiper-container>
+    </section>
+    <section class="cars-display">
+        <h2>Availaible Cars</h2>
+        <div class="cards-box">
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Pickups/hilux_100m.jpeg" alt="">
+                <h3 class="car-name">hilux jeep car</h3>
+                <div class="butts">
+                    <p class="price">$50m</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="newsletter">
+        <h2>Subscribe To Our Newsletter</h2>
+        <form>
+            <input type="email" name="email" placeholder="Please Enter Email">
+            <input type="text" name="name" placeholder="Please Enter Your Name">
+            <input type="submit" name="submit" value="submit">
+        </form>
+        <hr />
+    </section>
+    <section class="FAQ">
+        <h2>Frequently Ask Questions</h2>
+        <div class="card-box">
+            <div class="cards">
+                <h3>What is the purpose of this website?</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel quasi corporis odio deserunt quam
+                    voluptatum necessitatibus dicta fugit quis debitis nam, consectetur est repellat eius facilis iste,
+                    pariatur officia cum!</p>
+            </div>
+            <div class="cards">
+                <h3>What are the payment method used?</h3>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Omnis obcaecati explicabo veritatis
+                    molestiae fugiat ex suscipit accusantium a, minus, nam dolores cumque reprehenderit quibusdam in
+                    corrupti nulla iste reiciendis at?</p>
+            </div>
+            <div class="cards">
+                <h3>fhfjhf fhfjh jdjfjh b?</h3>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Possimus praesentium tempore a adipisci
+                    quidem sed cum quas minus, deleniti doloremque quaerat id labore voluptatibus rerum neque mollitia
+                    doloribus ad molestias.</p>
+            </div>
+            <div class="cards">
+                <h3>fhfhf fhfh jrurtu uwghg hdghf?</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident minima nam dicta repellendus
+                    aliquam? Repudiandae dolorem provident quidem quas quibusdam error id veniam ratione, magnam unde
+                    tempora rerum quaerat perferendis!</p>
+            </div>
+        </div>
+    </section>
+    <section class="testimonials">
+        <h2>Customer's Review</h2>
+        <form>
+            <input type="text" name="name" placeholder="Your Name"><br>
+            <textarea name="review" placeholder="Drop Your Review...."></textarea><br>
+            <input type="submit" name="submit" value="submit">
+        </form>
+
+        <h2 style="color: white; text-align: center;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 10px 0px 10px 0px;
+            ">Reviews</h2>
+        <swiper-container class="mySwiper" pagination="true" pagination-clickable="true" navigation="true"
+            space-between="30" centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false">
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            <swiper-slide>
+                <div class="review-box">
+                    <div class="cards">
+                        <div class="user-image">
+                            <img src="Suv/images (38).jpeg" alt="user">
+                        </div>
+                        <h4>John Doe</h4>
+                        <div class="text">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis aut deserunt adipisci magni,
+                            ducimus veniam iusto eos reprehenderit quas quo optio blanditiis, eaque veritatis velit
+                            maxime nesciunt quae eligendi nulla, temporibus dolorem assumenda libero! Dolore, nulla
+                            sint. Doloribus, quisquam vel?
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+        </swiper-container>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-element-bundle.min.js"></script>
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <h3>AutoDrive</h3>
+                <p>Your trusted dealership for quality cars at unbeatable prices.
+                    Drive your dream today with confidence.</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">All Cars</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h4>Contact Us</h4>
+                <p><i class="fa fa-map-marker"></i> Lagos, Nigeria</p>
+                <p><i class="fa fa-phone"></i> +234 800 000 0000</p>
+                <p><i class="fa fa-envelope"></i> support@autodrive.com</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <i class="fa fa-facebook"></i>
+                    <i class="fa fa-instagram"></i>
+                    <i class="fa fa-twitter"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 AutoDrive. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+
+        /* Scroll Fade Animation */
+        const animatedElements = document.querySelectorAll("section, .card, .cards, .review-box");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        animatedElements.forEach(el => {
+            el.classList.add("fade-in");
+            observer.observe(el);
+        });
+
+        /* Back to Top Button */
+        const topBtn = document.createElement("button");
+        topBtn.innerHTML = "↑";
+        topBtn.style.position = "fixed";
+        topBtn.style.bottom = "30px";
+        topBtn.style.right = "30px";
+        topBtn.style.width = "45px";
+        topBtn.style.height = "45px";
+        topBtn.style.borderRadius = "50%";
+        topBtn.style.border = "none";
+        topBtn.style.background = "yellow";
+        topBtn.style.color = "rgb(3,0,185)";
+        topBtn.style.fontWeight = "bold";
+        topBtn.style.display = "none";
+        topBtn.style.cursor = "pointer";
+        document.body.appendChild(topBtn);
+
+        window.addEventListener("scroll", () => {
+            if (document.documentElement.scrollTop > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        });
+
+        topBtn.onclick = function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+    </script>
+</body>
+
+</html>
